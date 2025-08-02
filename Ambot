@@ -1,0 +1,193 @@
+-- This is a LocalScript. It can be placed in StarterPlayer > StarterPlayerScripts.
+
+-- Create the main ScreenGui to hold the elements
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.ResetOnSpawn = false -- So the UI doesn't disappear when the player respawns
+
+-- Create the main background frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Parent = screenGui
+mainFrame.Size = UDim2.new(0, 350, 0, 200)
+mainFrame.Position = UDim2.new(0.5, -175, 0.5, -100)
+mainFrame.BackgroundColor3 = Color3.fromRGB(39, 42, 44)
+mainFrame.BackgroundTransparency = 0.3 -- Added transparency
+mainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BorderSizePixel = 0
+mainFrame.Visible = false -- Initially hidden
+mainFrame.Active = true
+mainFrame.Draggable = true -- Custom property for our drag function
+
+-- Add rounded corners to the main frame
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 12)
+frameCorner.Parent = mainFrame
+
+-- Create a drop shadow effect
+local shadowFrame = Instance.new("Frame")
+shadowFrame.Parent = mainFrame
+shadowFrame.Position = UDim2.new(0, 0, 0, 4)
+shadowFrame.Size = UDim2.new(1, 0, 1, 0)
+shadowFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 23)
+shadowFrame.BackgroundTransparency = 0.3 -- Added transparency to the shadow as well
+shadowFrame.ZIndex = -1
+
+local shadowCorner = Instance.new("UICorner")
+shadowCorner.CornerRadius = UDim.new(0, 12)
+shadowCorner.Parent = shadowFrame
+
+-- Create the title label
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Parent = mainFrame
+titleLabel.Size = UDim2.new(1, -40, 0, 40) -- Adjusted size for the close button
+titleLabel.Position = UDim2.new(0, 0, 0, 5)
+titleLabel.BackgroundTransparency = 1
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.Text = "Freeze Trade (BETA)"
+titleLabel.TextSize = 22
+
+-- Create the text input box for the username
+local usernameInput = Instance.new("TextBox")
+usernameInput.Parent = mainFrame
+usernameInput.Size = UDim2.new(0, 310, 0, 40)
+usernameInput.Position = UDim2.new(0.5, -155, 0, 55)
+usernameInput.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+usernameInput.TextColor3 = Color3.fromRGB(127, 129, 131)
+usernameInput.Font = Enum.Font.SourceSans
+usernameInput.Text = "Put Target Player's Username"
+usernameInput.TextSize = 18
+usernameInput.ClearTextOnFocus = true
+
+local inputCorner = Instance.new("UICorner")
+inputCorner.CornerRadius = UDim.new(0, 8)
+inputCorner.Parent = usernameInput
+
+-- Create the "AUTO FORCE TO ACCEPT/CONFIRM" button
+local forceAcceptButton = Instance.new("TextButton")
+forceAcceptButton.Parent = mainFrame
+forceAcceptButton.Size = UDim2.new(0, 310, 0, 35)
+forceAcceptButton.Position = UDim2.new(0.5, -155, 0, 105)
+forceAcceptButton.BackgroundColor3 = Color3.fromRGB(22, 160, 133)
+forceAcceptButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+forceAcceptButton.Font = Enum.Font.SourceSansBold
+forceAcceptButton.Text = "AUTO FORCE TO ACCEPT/CONFIRM"
+forceAcceptButton.TextSize = 16
+
+local acceptCorner = Instance.new("UICorner")
+acceptCorner.CornerRadius = UDim.new(0, 8)
+acceptCorner.Parent = forceAcceptButton
+
+-- Create the "FREEZE PLAYER SCREEN" button
+local freezeButton = Instance.new("TextButton")
+freezeButton.Parent = mainFrame
+freezeButton.Size = UDim2.new(0, 310, 0, 35)
+freezeButton.Position = UDim2.new(0.5, -155, 0, 150)
+freezeButton.BackgroundColor3 = Color3.fromRGB(26, 188, 156)
+freezeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+freezeButton.Font = Enum.Font.SourceSansBold
+freezeButton.Text = "FREEZE PLAYER SCREEN"
+freezeButton.TextSize = 16
+
+local freezeCorner = Instance.new("UICorner")
+freezeCorner.CornerRadius = UDim.new(0, 8)
+freezeCorner.Parent = freezeButton
+
+-- Create a close button
+local closeButton = Instance.new("TextButton")
+closeButton.Parent = mainFrame
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.BackgroundColor3 = Color3.fromRGB(231, 76, 60)
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.Text = "X"
+closeButton.TextSize = 20
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 8)
+closeCorner.Parent = closeButton
+
+-- Create a toggle button to open/close the main frame
+local toggleButton = Instance.new("TextButton")
+toggleButton.Parent = screenGui
+toggleButton.Size = UDim2.new(0, 120, 0, 40) -- Made smaller
+toggleButton.Position = UDim2.new(0, 15, 0, 15) -- Positioned top-left
+toggleButton.BackgroundColor3 = Color3.fromRGB(52, 152, 219)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Font = Enum.Font.SourceSansBold
+toggleButton.Text = "Toggle UI"
+toggleButton.TextSize = 18
+toggleButton.Draggable = true -- Custom property
+toggleButton.Active = true
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 8)
+toggleCorner.Parent = toggleButton
+
+--- SCRIPT FUNCTIONALITY ---
+
+-- Placeholder function for Force Accept
+forceAcceptButton.MouseButton1Click:Connect(function()
+    print("Attempted to use 'Force Accept' on player: " .. usernameInput.Text)
+    print("REMINDER: This is a visual-only GUI. No action was performed.")
+end)
+
+-- Placeholder function for Freeze Screen
+freezeButton.MouseButton1Click:Connect(function()
+    print("Attempted to use 'Freeze Screen' on player: " .. usernameInput.Text)
+    print("REMINDER: This is a visual-only GUI. No action was performed.")
+end)
+
+-- Function to toggle the main frame's visibility
+toggleButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
+
+-- Function to close the main frame
+closeButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+end)
+
+-- Universal dragging function for any UI element with .Draggable = true
+local UserInputService = game:GetService("UserInputService")
+local function makeDraggable(guiObject)
+    local dragging = false
+    local dragInput = nil
+    local dragStart = nil
+    local startPos = nil
+
+    guiObject.InputBegan:Connect(function(input)
+        if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) and guiObject.Draggable then
+            dragging = true
+            dragStart = input.Position
+            startPos = guiObject.Position
+            
+            local connection
+            connection = input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                    connection:Disconnect()
+                end
+            end)
+        end
+    end)
+
+    guiObject.InputChanged:Connect(function(input)
+        if (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            dragInput = input
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            guiObject.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+
+-- Apply the draggable functionality to the elements that have .Draggable = true
+makeDraggable(mainFrame)
+makeDraggable(toggleButton)
